@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f5b5b">
+<title>NIMBA ADMIN — Registre des dossiers et courriers hors ligne</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--blue:#0f5b5b;--blue-dark:#093d3d;--gold:#e8a317;--bg:#f2f6f5;--card:#fff;--text:#112827;--muted:#5f7774;--line:#d4e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:42px;height:42px;border-radius:11px}.brand b{font-size:18px;color:var(--blue-dark)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{text-decoration:none;font-size:14px;font-weight:700;color:var(--blue-dark)}
+.hero{background:linear-gradient(145deg,#1b7a78 0%,#0f5b5b 48%,#083333 100%);color:#fff;overflow:hidden}.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding-top:70px;padding-bottom:76px;min-height:660px}
+.eyebrow{color:#ffd37a;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-2px;margin:14px 0 16px}.hero p.lead{font-size:19px;color:rgba(255,255,255,.9);max-width:590px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:700}.pill.hot{background:var(--gold);color:#142b42;border-color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:15px;padding:14px 21px;font-weight:800;font-size:15px;border:1px solid transparent}.btn.primary{background:var(--gold);color:#152b42;box-shadow:0 12px 30px rgba(0,0,0,.22)}.btn.ghost{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.hero-phone{display:flex;justify-content:center}.phone{width:285px;border:8px solid #101923;background:#101923;border-radius:36px;box-shadow:0 30px 65px rgba(0,0,0,.4);transform:rotate(2deg)}.phone img{display:block;width:100%;border-radius:28px}
+.section{padding:76px 0}.section-head{max-width:720px;margin-bottom:34px}.section-head span{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.8px}.section-head h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:7px 0 11px;color:var(--blue-dark)}.section-head p{margin:0;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(18,49,86,.06)}.ico{width:48px;height:48px;border-radius:14px;background:#e4f2f0;color:var(--blue);display:grid;place-items:center;font-size:23px;margin-bottom:14px}.card h3{margin:0 0 7px;font-size:18px;color:var(--blue-dark)}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}.shot{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 10px 28px rgba(18,49,86,.08)}.shot img{display:block;width:100%;border-radius:16px}.shot p{margin:9px 4px 2px;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700}
+.download{background:linear-gradient(145deg,#0f5b5b,#083333);color:#fff;border-radius:28px;padding:42px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}.download h2{font-size:34px;line-height:1.1;margin:0 0 10px}.download p{color:rgba(255,255,255,.84);margin:0}.files{display:flex;flex-direction:column;gap:10px}.file{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:13px 15px;font-weight:750}.file span{font-size:12.5px;color:rgba(255,255,255,.7);font-weight:600}
+.steps{counter-reset:st}.step{display:flex;gap:15px;margin-bottom:17px}.step:before{counter-increment:st;content:counter(st);flex:0 0 35px;height:35px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}.step b{display:block;color:var(--blue-dark)}.step span{color:var(--muted);font-size:14.5px}
+footer{padding:34px 0 44px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:52px}.hero p.lead{margin:auto}.pills,.btns{justify-content:center}.grid{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr 1fr}.download{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.download{padding:28px 22px}.btn{width:100%}.hero h1{font-size:46px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><img src="icon.png" alt=""><b>NIMBA ADMIN</b></a><div class="navlinks"><a href="#fonctions">Fonctions</a><a href="#ecrans">Écrans</a><a href="#telecharger">Télécharger</a><a class="btn primary" style="padding:10px 16px" href="NIMBA_ADMIN.apk">APK Android</a></div></div></header>
+<section class="hero"><div class="wrap">
+<div><div class="eyebrow">Administration • Registre numérique</div><h1>NIMBA ADMIN</h1><p class="lead">Enregistrez les dossiers administratifs, suivez les courriers entrants et sortants, imprimez des reçus de dépôt et des rapports d’activité en PDF. Une interface professionnelle, simple, personnalisable et 100 % hors ligne.</p><div class="pills"><span class="pill hot">Version 1.0</span><span class="pill">Dossiers • Courriers</span><span class="pill">Reçus PDF</span><span class="pill">Sans Internet</span></div><div class="btns"><a class="btn primary" href="NIMBA_ADMIN.apk">⬇️ Télécharger l’APK</a><a class="btn ghost" href="NIMBA_ADMIN_Manuel.pdf">📘 Lire le manuel PDF</a></div></div>
+<div class="hero-phone"><div class="phone"><img src="screen-accueil.png" alt="Accueil de NIMBA ADMIN"></div></div>
+</div></section>
+<section class="section" id="fonctions"><div class="wrap"><div class="section-head"><span>Fonctions</span><h2>Le registre sous contrôle</h2><p>Pensé pour une administration, une mairie, une ONG, un service public ou un secrétariat.</p></div><div class="grid">
+<div class="card"><div class="ico">🗂️</div><h3>Dossiers suivis</h3><p>Requérant, objet, catégorie, service, agent, priorité, échéance, frais et montant payé. Numérotation ADM-2027-0001.</p></div>
+<div class="card"><div class="ico">✉️</div><h3>Courriers entrants et sortants</h3><p>Registre des courriers avec correspondant, référence, service et statut. Numérotation COU-2027-0001.</p></div>
+<div class="card"><div class="ico">🧾</div><h3>Reçus de dépôt PDF</h3><p>Un reçu professionnel avec en-tête, logo, requérant, objet, échéance, frais et signature à imprimer depuis Android.</p></div>
+<div class="card"><div class="ico">📊</div><h3>Rapports et exports</h3><p>Statistiques par statut et catégorie, dossiers en retard, total encaissé, rapport PDF et exports CSV.</p></div>
+<div class="card"><div class="ico">⏰</div><h3>Échéances et alertes</h3><p>Les dossiers en retard ou proches de l’échéance remontent sur l’accueil avec le nombre de jours.</p></div>
+<div class="card"><div class="ico">🎨</div><h3>Personnalisable</h3><p>Nom du service, logo, couleur, thème sombre, monnaie, catégories, services, sauvegarde JSON et restauration.</p></div>
+</div></div></section>
+<section class="section" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" id="ecrans"><div class="wrap"><div class="section-head"><span>Aperçu</span><h2>Les écrans de NIMBA ADMIN</h2><p>Captures réelles de l’application avec un exemple de service administratif.</p></div><div class="shots">
+<div class="shot"><img src="screen-accueil.png" alt="Accueil"><p>Accueil et tableau de bord</p></div>
+<div class="shot"><img src="screen-dossiers.png" alt="Dossiers"><p>Dossiers et échéances</p></div>
+<div class="shot"><img src="screen-courriers.png" alt="Courriers"><p>Registre des courriers</p></div>
+<div class="shot"><img src="screen-rapports.png" alt="Rapports"><p>Rapports et statistiques</p></div>
+</div></div></section>
+<section class="section" id="telecharger"><div class="wrap"><div class="download"><div><h2>Télécharger NIMBA ADMIN</h2><p>Application Android autonome, sans publicité et sans permission Internet. Compatible Android 6.0 ou version ultérieure.</p></div><div class="files"><a class="file" href="NIMBA_ADMIN.apk">📱 NIMBA_ADMIN.apk <span>Android</span></a><a class="file" href="NIMBA_ADMIN_Manuel.pdf">📘 Guide PDF <span>11 pages</span></a><a class="file" href="NIMBA_ADMIN_Manuel.docx">📝 Guide Word <span>Modifiable</span></a></div></div></div></section>
+<section class="section" style="padding-top:20px"><div class="wrap" style="max-width:820px"><div class="section-head"><span>Installation</span><h2>Installer l’APK sur le téléphone</h2></div><div class="steps"><div class="step"><div><b>Télécharger le fichier APK</b><span>Appuyez sur le bouton « Télécharger l’APK » depuis le téléphone.</span></div></div><div class="step"><div><b>Ouvrir le fichier téléchargé</b><span>Depuis la notification ou le gestionnaire de fichiers.</span></div></div><div class="step"><div><b>Autoriser l’installation si demandé</b><span>Android peut demander d’autoriser cette source pour le navigateur ou le gestionnaire de fichiers.</span></div></div><div class="step"><div><b>Appuyer sur Installer puis Ouvrir</b><span>L’icône bleu-vert NIMBA ADMIN apparaît sur l’écran d’accueil.</span></div></div></div></div></section>
+<footer><div class="wrap">NIMBA ADMIN — Registre des dossiers et courriers hors ligne. Les données restent sur votre téléphone. Pensez à faire une sauvegarde JSON régulière.</div></footer>
+</body>
+</html>
